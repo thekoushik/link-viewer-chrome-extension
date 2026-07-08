@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Link Viewer</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <div class="header-top">
+        <h1>Link Viewer</h1>
+        <div class="mode-tabs">
+          <button class="tab active" data-mode="viewer">Viewer</button>
+          <button class="tab" data-mode="editor">Editor</button>
+        </div>
+      </div>
+      <p id="status" class="status">Loading…</p>
+    </header>
+
+    <main id="viewer-panel">
+      <table id="links-table">
+        <thead>
+          <tr>
+            <th>Text</th>
+            <th>Image</th>
+          </tr>
+        </thead>
+        <tbody id="links-body"></tbody>
+      </table>
+    </main>
+
+    <main id="editor-panel" class="hidden">
+      <div class="editor-toolbar">
+        <span class="config-count"></span>
+        <button id="btn-new" class="btn btn-primary">+ New Config</button>
+      </div>
+
+      <div id="config-list"></div>
+
+      <div id="config-form" class="hidden">
+        <h2 id="form-title">New Config</h2>
+        <label>
+          URL Pattern
+          <input type="text" id="f-url" placeholder="https://example.com" />
+        </label>
+        <label>
+          Row Selector
+          <input type="text" id="f-row" placeholder=".item" />
+        </label>
+        <label>
+          Anchor Selector
+          <input type="text" id="f-anchor" placeholder="a" />
+        </label>
+        <label>
+          Text Selector
+          <input type="text" id="f-text" placeholder=".title" />
+        </label>
+        <label>
+          Image Selector <span class="optional-hint">(optional)</span>
+          <input type="text" id="f-image" placeholder="img" />
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="f-ready" />
+          <span>Ready</span>
+          <span class="optional-hint">— unchecked saves as draft (no required fields)</span>
+        </label>
+        <div class="form-actions">
+          <button id="btn-save" class="btn btn-primary">Save</button>
+          <button id="btn-cancel" class="btn">Cancel</button>
+        </div>
+      </div>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,348 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 13px;
+  color: #1a1a1a;
+  min-width: 480px;
+  max-width: 640px;
+  max-height: 560px;
+  overflow: auto;
+}
+
+/* ── Header ───────────────────────────────────────── */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 10px 14px 8px;
+  background: #f5f5f5;
+  border-bottom: 1px solid #ddd;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.mode-tabs {
+  display: flex;
+  gap: 2px;
+  background: #e0e0e0;
+  border-radius: 6px;
+  padding: 2px;
+}
+
+.tab {
+  padding: 4px 12px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 500;
+  color: #555;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tab:hover {
+  color: #222;
+}
+
+.tab.active {
+  background: #fff;
+  color: #1a1a1a;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.status {
+  margin: 0;
+  font-size: 12px;
+  color: #666;
+}
+
+.status.error {
+  color: #b00020;
+}
+
+.status.matched {
+  color: #1a8a3f;
+}
+
+/* ── Viewer ───────────────────────────────────────── */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #eee;
+  vertical-align: middle;
+  text-align: left;
+}
+
+th {
+  /* position: sticky;
+  top: 62px; */
+  background: #fafafa;
+  font-weight: 600;
+  font-size: 12px;
+  color: #444;
+}
+
+td a {
+  color: #1a73e8;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+td a:hover {
+  text-decoration: underline;
+}
+
+.href-preview {
+  display: block;
+  font-size: 11px;
+  color: #888;
+  word-break: break-all;
+  margin-top: 2px;
+}
+
+td img {
+  display: block;
+  max-width: 200px;
+  max-height: 200px;
+  object-fit: contain;
+  border-radius: 4px;
+  background: #f0f0f0;
+}
+
+.empty-cell {
+  color: #999;
+  font-style: italic;
+}
+
+/* ── Editor ───────────────────────────────────────── */
+
+.hidden {
+  display: none !important;
+}
+
+.editor-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid #eee;
+}
+
+.config-count {
+  font-size: 12px;
+  color: #666;
+}
+
+.btn {
+  padding: 5px 14px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn:hover {
+  background: #f5f5f5;
+}
+
+.btn-primary {
+  background: #1a73e8;
+  color: #fff;
+  border-color: #1a73e8;
+}
+
+.btn-primary:hover {
+  background: #1558b0;
+}
+
+.btn-danger {
+  color: #b00020;
+  border-color: #e0a0a0;
+}
+
+.btn-danger:hover {
+  background: #fdf0f0;
+}
+
+/* ── Config list ──────────────────────────────────── */
+
+#config-list {
+  padding: 0;
+}
+
+.config-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #eee;
+  transition: background 0.1s;
+}
+
+.config-item:hover {
+  background: #fafafa;
+}
+
+.config-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.config-url {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 13px;
+  color: #1a1a1a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.badge-ready {
+  background: #e6f4ea;
+  color: #1a8a3f;
+}
+
+.badge-draft {
+  background: #fef3e0;
+  color: #b06d00;
+}
+
+.config-selectors {
+  font-size: 11px;
+  color: #888;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.config-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.config-actions .btn {
+  padding: 3px 10px;
+  font-size: 11px;
+}
+
+.config-empty {
+  padding: 32px 14px;
+  text-align: center;
+  color: #999;
+  font-style: italic;
+}
+
+/* ── Config form ──────────────────────────────────── */
+
+#config-form {
+  padding: 14px;
+}
+
+#config-form h2 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#config-form label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #444;
+}
+
+#config-form input {
+  display: block;
+  width: 100%;
+  margin-top: 3px;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  transition: border-color 0.15s;
+}
+
+#config-form input:focus {
+  outline: none;
+  border-color: #1a73e8;
+  box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.15);
+}
+
+.optional-hint {
+  font-weight: 400;
+  color: #999;
+  font-style: italic;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 14px 0 4px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: #1a73e8;
+}
+
+.checkbox-label span:first-of-type {
+  font-weight: 600;
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
